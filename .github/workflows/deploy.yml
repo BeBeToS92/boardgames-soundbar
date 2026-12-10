@@ -25,11 +25,25 @@ jobs:
           node-version: 24
       - run: npm run check
 
-  deploy:
-    name: Deploy
+  build:
+    name: Package site
     needs: check
     # Pull requests are only checked, never published.
     if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  # A separate job (as in GitHub's own Pages template): deploying in the same
+  # job right after the upload sometimes fails with "No artifacts named
+  # github-pages were found", because the new artifact isn't visible yet.
+  deploy:
+    name: Deploy
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -38,10 +52,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: site
       - id: deployment
         uses: actions/deploy-pages@v4
