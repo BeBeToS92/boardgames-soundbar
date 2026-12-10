@@ -65,6 +65,36 @@ h1 {
 
 .back:hover { background: var(--button-hover); }
 
+.github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  margin-left: auto;   /* stays on the right even when the top bar wraps */
+  border-radius: 8px;
+  color: var(--muted);
+  transition: color 0.15s, background 0.15s;
+}
+
+.github:hover,
+.github:focus-visible {
+  color: var(--text);
+  background: var(--button);
+}
+
+/* Game page: title · controls · GitHub on one row on wide screens. */
+.topbar .controls { margin-left: auto; }
+.controls + .github { margin-left: 0; }
+
+/* Narrow screens: title + GitHub on the first row, controls below. */
+@media (max-width: 640px) {
+  .topbar .github { order: 1; }
+  .topbar .controls { order: 2; width: 100%; margin-left: 0; }
+  .controls + .github { margin-left: auto; }
+}
+
 .controls {
   display: flex;
   align-items: center;

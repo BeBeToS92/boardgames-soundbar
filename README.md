@@ -16,8 +16,12 @@ It's plain HTML/CSS/JS with no build step and no dependencies, published on GitH
 
 | Game | Sounds |
 |---|---|
+| 🕵️ Cluedo | 16 |
+| 🚀 Galaxy Trucker | 19 |
 | 🏎️ Heat: Pedal to the Metal | 20 |
+| 🦠 Pandemic | 17 |
 | 🚂 Ticket to Ride | 18 |
+| 🔓 Unlock! | 17 |
 | 🧟 Zombicide: Black Plague | 25 (ported from [zombicide-soundbar](https://github.com/BeBeToS92/zombicide-soundbar)) |
 
 ## Project layout
@@ -48,7 +52,7 @@ Opening `site/index.html` directly from disk won't work, because browsers block 
 npm start
 ```
 
-Then open http://localhost:8000. `npm start` runs `http-server` through `npx`, so the first run downloads it. Any static server pointed at `site/` works too.
+Then open http://localhost:8000. `npm start` runs `http-server` through `npx`, so the first run downloads it. Any static server pointed at `site/` works too, except Python's `python -m http.server`, which sometimes drops large files when many load at once.
 
 ## Adding a game
 
