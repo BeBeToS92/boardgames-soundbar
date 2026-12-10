@@ -1,0 +1,12 @@
+{
+  "name": "boardgames-soundbar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sound effects boards for board game nights. Static site, no build step.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes http-server site -p 8000 -c-1",
+    "check": "node scripts/check.mjs"
+  }
+}

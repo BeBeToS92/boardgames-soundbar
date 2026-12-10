@@ -1,0 +1,13 @@
+{
+  "name": "Boardgames Soundbar",
+  "short_name": "Soundbar",
+  "description": "Sound effects boards for board game nights.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#16161a",
+  "theme_color": "#16161a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
